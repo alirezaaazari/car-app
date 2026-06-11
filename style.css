@@ -11,22 +11,158 @@ header{
     display: flex;
     align-items: center;
     background-color: #0d1121;
+    min-height: 7rem;
 }
 
 .header-links{
     display: flex;
     gap: 10rem;
-    margin: auto;
+    margin: auto; 
+}
+
+.header-links a:hover{
+    transition-delay: 10ms;
+    transition-duration:.5s ;
+    color: #ff4d4d;
 }
 
 .header-logo{
     height: 5rem;
     width: auto;
     display: flex;
+    margin-left: 3%;
 }
 
-.hambergur-menu{
-    height: 5rem;
-    width: auto;
-    display: flex;
+
+.hambergur-menu {
+    display: none;
+    width: 2.5rem;
+    cursor: pointer;
+    margin-right: 2rem;
+    
+}
+
+.hambergur-menu:hover{
+    transition-duration: 1s;
+    transition-delay: 10ms;
+    transform: scale(1.2);
+}
+
+.hambergur-menu span{
+    display: block;
+    height: 5px;
+    background: white;
+    margin:6px 0;
+}
+
+.login-links{
+    margin-right: 3%;
+}
+
+.login-links a{
+    color: rgb(145, 145, 220);
+}
+
+
+.hero-sec{
+    background-image:linear-gradient(rgba(0,0,0,0.5)),url(./imgs/heroSec-imgs/IMG_9888\ \(1\).jpeg);
+    height: 45rem;
+    background-size:cover;
+    background-position:center center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.hero-content {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  font-size: 3rem;
+  letter-spacing: 3px;
+}
+
+.hero-btn {
+  border: 1px solid white;
+  padding: 12px 30px;
+  color: white;
+  text-decoration: none;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+}
+
+.hero-btn:hover {
+  background: white;
+  color: black;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* tablet */
+@media (max-width: 1024px){
+    .hambergur-menu{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header-links{
+        display: none;
+    }
+
+    .login-links{
+        display: none;
+    }
+
+    .header-logo{
+        margin-right: auto;
+    }
+ 
+   
+}
+
+
+
+/* mobile */
+@media(max-width: 768px){
+     .header-links{
+        display: none;
+    }
+
+    .login-links{
+        display: none;
+    }
+    
+    .header-logo{
+        margin-right: auto;
+    }
+
+    .hero-sec{
+        background-position: 45% center;
+    }
 }
