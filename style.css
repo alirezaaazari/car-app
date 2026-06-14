@@ -175,6 +175,27 @@ h1 {
 }
 
 
+.why-us {
+    padding: 100px 0;
+}
+
+.why-us-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.why-card {
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    transition: .3s;
+}
+
+.why-card:hover {
+    transform: translateY(-10px);
+}
 
 
 
@@ -227,6 +248,9 @@ h1 {
         object-fit: cover;
     }
    
+     .why-us-grid{
+        grid-template-columns: repeat(2,1fr);
+    }
 }
 
 
@@ -262,10 +286,15 @@ h1 {
     .cars-grid{
         grid-template-columns: 1fr;
     }
+    
     .car-card img {
         width: 100%;
         height: auto;
         object-fit: cover;
+    }
+
+    .why-us-grid{
+        grid-template-columns: 1fr;
     }
 }
 
