@@ -8,12 +8,10 @@ a{
     color: #fffefe;
 }
 
-.container{
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 5%;
-}
 
+
+
+/* ===== HEADER ===== */
 header{
     display: flex;
     align-items: center;
@@ -71,15 +69,20 @@ header{
 }
 
 
+
+/* ===== HERO SECTION ===== */
 .hero-sec{
     background-image:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url(./imgs/heroSec-imgs/IMG_9888\ \(1\).jpeg);
     height: 45rem;
     background-size:cover;
     background-position:center center;
     background-repeat: no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
 }
 
 .hero-content {
@@ -112,6 +115,8 @@ h1 {
 
 
 
+
+/* ===== FEATURED CARDS ===== */
 .feature-cars {
     padding: 100px 0;
 }
@@ -181,6 +186,8 @@ h1 {
 }
 
 
+
+/* ===== WHY CHOOSE US ===== */
 .why-us {
     padding: 100px 5%;
 }
@@ -206,6 +213,8 @@ h1 {
 }
 
 
+
+/* ===== ABOUT US ===== */
 .about{
     display: flex;
     align-items: center;
@@ -293,6 +302,97 @@ h1 {
 
 
 
+/* ===== TESTIMONIALS ===== */
+.testimonials {
+    padding: 100px 5%;
+    background: #f9f9f9;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonial-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: 0.3s;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+}
+
+.testimonial-quote {
+    font-size: 48px;
+    line-height: 1;
+    color: #0d1121;
+    opacity: 0.15;
+    font-family: Georgia, serif;
+}
+
+.testimonial-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #555;
+    flex: 1;
+}
+
+.testimonial-stars {
+    color: #f5c518;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.testimonial-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+
+.testimonial-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.testimonial-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0d1121;
+}
+
+.testimonial-role {
+    display: block;
+    font-size: 12px;
+    color: #999;
+}
+
+.testimonials-carousel{
+    display: none;
+}
+
+
+
+
 
 
 
@@ -360,6 +460,10 @@ h1 {
     .about-image img:nth-child(3){ top: 185px; left: 165px; }
     .about-image img:nth-child(4){ top: 270px; left: 125px; }
     .about-image img:nth-child(5){ top: 260px; left: 235px; }
+
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 
@@ -445,7 +549,66 @@ h1 {
     .about-image img:nth-child(4){ top: 220px; left: 70px; }
     .about-image img:nth-child(5){ top: 215px; left: 190px; }
 
+    .testimonials {
+        padding: 60px 5%; 
+    }
 
+    .testimonials-grid {
+        display: none;
+    }
+
+    .testimonials-carousel {
+        display: block; 
+        overflow: hidden;
+    }
+
+    .carousel-slides {
+        display: flex;
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        width: 100%;
+    }
+
+    .carousel-slides::-webkit-scrollbar {
+        display: none; 
+    }
+
+    .carousel-slide {
+        min-width: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        padding: 0;
+        flex-shrink: 0;
+    }
+
+    .carousel-slide .testimonial-text{
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .carousel-slide .testimonial-quote{
+        font-size: 36px;
+    }
+
+    .carousel-nav {
+        display: none; 
+    }
+
+    .carousel-slide  .testimonial-card{
+        margin: 0;
+        border-radius: 12px;
+    }
+
+    .carousel-hint{
+        text-align: center;
+        margin-top: 16px;
+        color: #999;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
 }
 
 
