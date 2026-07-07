@@ -36,7 +36,7 @@
         <div class="hero-content">
             <h1>The Best Or Nothing</h1>
             <p>Designed for those who never stop</p>
-            <a href="#" class="hero-btn">Dicover Now</a>
+            <a href="#feature-cars" class="hero-btn">Discover Now</a>
         </div>
     </section>
 
@@ -47,37 +47,73 @@
                 <p>Explore Our Premium Colection</p>
             </div>
             <div class="cars-grid">
-                <div class="car-card">
+                <div class="car-card"
+                    data-name="Mercedes Amg Gt"
+                    data-price="120,000$"
+                    data-engine="4.0L V8 Biturbo"
+                    data-power="585 HP"
+                    data-speed="318 km/h"
+                    data-description="A breathtaking sports car combining raw power with elegant Mercedes Design.">
                     <img src="./imgs/heroSec-imgs/IMG_9887 (1).jpeg" alt="">
                     <h3>Mercedes AMG GT</h3>
                     <p>120,000$</p>
                     <a href="#">View Details</a>
                 </div>
-                <div class="car-card">
+                <div class="car-card"                       
+                    data-name="Mercedes AMG C63"
+                    data-price="120,000$"
+                    data-engine="2.0L Turbo Hybrid"
+                    data-power="671 HP"
+                    data-speed="290 km/h"
+                    data-description="The most powerful four-cylinder engine ever built by AMG.">
                     <img src="./imgs/cards-imgs/AMG-C63.jpeg" alt="">
                     <h3>Mercedes AMG C63</h3>
                     <p>120,000$</p>
                     <a href="#">View Details</a>
                 </div>
-                <div class="car-card">
+                <div class="car-card"
+                    data-name="Mercedes Benz-S580"
+                    data-price="120,000$"
+                    data-engine="4.0L V8 Biturbo"
+                    data-power="496 HP"
+                    data-speed="250 km/h"
+                    data-description="The pinnacle of luxury - redefining what a sedan can be.">
                     <img src="./imgs/cards-imgs/BENZ-S580 (2).jpeg" alt="">
                     <h3>Mercedes Benz-S580</h3>
                     <p>120,000$</p>
                     <a href="#">View Details</a>
                 </div>
-                <div class="car-card">
+                <div class="car-card"
+                    data-name="Mercedes Benz MAYBACH"
+                    data-price="120,000$"
+                    data-engine="6.0L V8 Biturbo"
+                    data-power="621 HP"
+                    data-speed="250 km/h"
+                    data-description="ultra-luxury redefined. Maybach is the ultimate expression of Mercedes craftmanship.">
                     <img src="./imgs/cards-imgs/MAYBACH.jpeg" alt="">
                     <h3>Mercedes Benz MAYBACH</h3>
                     <p>120,000$</p>
                     <a href="#">View Details</a>
                 </div>
-                <div class="car-card">
+                <div class="car-card"                   
+                    data-name="Benz G Class"
+                    data-price="120,000$"
+                    data-engine="4.0L V8 Biturbo"
+                    data-power="577 HP"
+                    data-speed="240 km/h"
+                    data-description="An icon. The G-Class combines off-road capability with unmatched luxury.">
                     <img src="./imgs/cards-imgs/Mercedes Benz G Class.png" alt="">
                     <h3>Benz G Class</h3>
                     <p>120,000$</p>
                     <a href="#">View Details</a>
                 </div>
-                <div class="car-card">
+                <div class="car-card"
+                    data-name="Mercedes Cls63"
+                    data-price="120,000$"
+                    data-engine="5.5L V8 Biturbo"
+                    data-power="557 HP"
+                    data-speed="300 km/h"
+                    data-description="The four-door coupe that started it all - sporty , sleek , and unmistakably Mercedes.">
                     <img src="./imgs/cards-imgs/Cls63.jpg" alt="">
                     <h3>Mercedes Cls63</h3>
                     <p>120,000$</p>
@@ -330,8 +366,8 @@
             <div class="footer-links">
                 <h4>Quick Links</h4>
                 <a href="#">Home</a>
-                <a href="#">Vehicles</a>
-                <a href="#">Contact</a>
+                <a href="#feature-cars">Vehicles</a>
+                <a href="#Contact">Contact</a>
             </div>
             <div class="footer-contact">
                 <h4>Contact Us</h4>
@@ -419,6 +455,35 @@
                 <input type="password" placeholder="Confirm New Password">
                 <button type="submit">Save Password</button>
             </form>
+        </div>
+    </div>
+    <div class="car-modal-overlay">
+        <div class="car-modal">
+            <button class="car-modal-close">&times;</button>
+            <div class="car-modal-content">
+                <div class="car-modal-img">
+                    <img src="" alt="" id="car-modal-image">
+                </div>
+                <div class="car-modal-info">
+                    <h2 id="car-modal-name"></h2>
+                    <p class="car-modal-price" id="car-modal-price"></p>
+                    <div class="car-modal-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Engine</span>
+                            <span class="spec-value" id="car-modal-engine"></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Power</span>
+                            <span class="spec-value" id="car-modal-power"></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Top Speed</span>
+                            <span class="spec-value" id="car-modal-speed"></span>
+                        </div>
+                    </div>
+                    <p class="car-modal-description" id="car-modal-description"></p>
+                </div>
+            </div>
         </div>
     </div>
 <script src="./script.js"></script>

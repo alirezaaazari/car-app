@@ -296,3 +296,40 @@ mobileLogoutBtn.addEventListener("click", function(){
     document.body.classList.remove("active");
     document.querySelector(".mobile-welcome-text").textContent = ";"
 });
+
+
+// ===== CAR MODAL =====
+const carModalOverlay = document.querySelector(".car-modal-overlay");
+const carModalClose = document.querySelector(".car-modal-close");
+const viewDetailsBtns = document.querySelectorAll(".car-card a");
+
+viewDetailsBtns.forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const card = this.closest(".car-card");
+
+        document.getElementById("car-modal-image").src = card.querySelector("img").src;
+        document.getElementById("car-modal-name").textContent = card.dataset.name;
+        document.getElementById("car-modal-price").textContent = card.dataset.price;
+        document.getElementById("car-modal-engine").textContent = card.dataset.engine;
+        document.getElementById("car-modal-power").textContent = card.dataset.power;
+        document.getElementById("car-modal-speed").textContent = card.dataset.speed;
+        document.getElementById("car-modal-description").textContent = card.dataset.description;
+
+        carModalOverlay.classList.add("active");
+        document.body.classList.add("modal-open");
+    });
+});
+
+carModalClose.addEventListener("click", function() {
+    carModalOverlay.classList.remove("active");
+    document.body.classList.remove("modal-open");
+});
+
+carModalOverlay.addEventListener("click", function(e) {
+    if (e.target === carModalOverlay) {
+        carModalOverlay.classList.remove("active");
+        document.body.classList.remove("modal-open");
+    }
+});
