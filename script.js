@@ -333,3 +333,28 @@ carModalOverlay.addEventListener("click", function(e) {
         document.body.classList.remove("modal-open");
     }
 });
+
+
+
+// ===== STORY MODAL =====
+const storyModalOverlay = document.querySelector(".story-modal-overlay");
+const storyModalClose = document.querySelector(".story-modal-close");
+const ourStoryBtn = document.querySelector(".about a");
+
+ourStoryBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    storyModalOverlay.classList.add("active");
+    document.body.classList.add("modal-open");
+});
+
+storyModalClose.addEventListener("click", function() {
+    storyModalOverlay.classList.remove("active");
+    document.body.classList.remove("modal-open");
+});
+
+storyModalOverlay.addEventListener("click", function(e) {
+    if (e.target === storyModalOverlay) {
+        storyModalOverlay.classList.remove("active");
+        document.body.classList.remove("modal-open");
+    }
+});

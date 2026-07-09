@@ -250,7 +250,7 @@ h1 {
 }
 
 .about-content a{
-    color: #21029d;
+    color: #ff4d4d;
     font-size: .7rem;
 }
 
@@ -503,8 +503,8 @@ footer {
 }
 
 .social-icon svg {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     fill: #aaa;
     transition: .3s;
 }
@@ -999,6 +999,92 @@ body.logged-in .mobile-signin-btn {
     color: #aaa;
     font-size: 0.9rem;
     line-height: 1.7;
+    margin: 0;
+}
+
+
+
+
+/* ===== STORY MODAL ===== */
+.story-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.story-modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.story-modal {
+    background: #0d1121;
+    border: 1px solid #1c2133;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 3rem;
+}
+
+.story-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s;
+}
+
+.story-modal-close:hover {
+    color: #fff;
+}
+
+.story-modal-content h2 {
+    color: #fff;
+    font-size: 2rem;
+    margin: 0 0 0.5rem;
+}
+
+.story-subtitle {
+    color: #ff4d4d;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 2rem;
+}
+
+.story-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.story-section h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #1c2133;
+}
+
+.story-section p {
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.8;
     margin: 0;
 }
 
