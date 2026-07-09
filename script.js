@@ -135,6 +135,7 @@ function checkLoggedIn() {
 
 // ===== LOGGED OUT STATE =====
 logoutBtn.addEventListener("click",function(){
+    if (!confirm("Are you sure you want to log out ?")) return;
     localStorage.removeItem("activeUser");
     document.body.classList.remove("logged-in");
     welcomeText.textContent = "";
@@ -290,6 +291,7 @@ checkLoggedIn();
 const mobileLogoutBtn = document.querySelector(".mobile-logout-btn");
 
 mobileLogoutBtn.addEventListener("click", function(){
+    if (!confirm("Are you sure you want to log out ?")) return;
     localStorage.removeItem("activeUser");
     document.body.classList.remove("logged-in");
     welcomeText.textContent = "";
@@ -358,3 +360,252 @@ storyModalOverlay.addEventListener("click", function(e) {
         document.body.classList.remove("modal-open");
     }
 });
+
+
+
+// ===== REVIEW SYSTEM =====
+const addReviewBtn = document.querySelector(".add-review-btn");
+const reviewModalOverlay = document.querySelector(".review-modal-overlay");
+const reviewModalClose = document.querySelector(".review-modal-close");
+const reviewForm = document.getElementById("review-form");
+const stars = document.querySelectorAll(".star-selector .star");
+let selectedRating = 0;
+
+// ===== STAR SELECTOR =====
+stars.forEach(function(star) {
+    star.addEventListener("click", function() {
+        selectedRating = parseInt(this.dataset.value);
+        stars.forEach(function(s) {
+            s.classList.toggle("active", parseInt(s.dataset.value) <= selectedRating);
+        });
+    });
+});
+
+// ===== OPEN MODAL =====
+addReviewBtn.addEventListener("click", function() {
+    const active = localStorage.getItem("activeUser");
+    if (!active) {
+        alert("Please log in to leave a review.");
+        return;
+    }
+    reviewModalOverlay.classList.add("active");
+    document.body.classList.add("modal-open");
+});
+
+// ===== CLOSE MODAL =====
+reviewModalClose.addEventListener("click", function() {
+    reviewModalOverlay.classList.remove("active");
+    document.body.classList.remove("modal-open");
+});
+
+reviewModalOverlay.addEventListener("click", function(e) {
+    if (e.target === reviewModalOverlay) {
+        reviewModalOverlay.classList.remove("active");
+        document.body.classList.remove("modal-open");
+    }
+});
+
+// ===== BUILD CARD HTML =====
+function buildReviewCard(name, car, text, rating, initials, color) {
+    const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+    return `
+        <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">${text}</p>
+            <div class="testimonial-stars">${stars}</div>
+            <div class="testimonial-footer">
+                <div class="testimonial-avatar" style="background:${color};">${initials}</div>
+                <div>
+                    <span class="testimonial-name">${name}</span>
+                    <span class="testimonial-role">Owner, ${car}</span>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// ===== RANDOM AVATAR COLOR =====
+function randomColor() {
+    const colors = ["#ff4d4d", "#2d6cdf", "#1f8a4c", "#9b4dca", "#c2862e", "#0d7377"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// ===== GET INITIALS =====
+function getInitials(name) {
+    return name.split(" ").map(function(w) { return w[0]; }).join("").toUpperCase().slice(0, 2);
+}
+
+// ===== SUBMIT REVIEW =====
+reviewForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const user = JSON.parse(localStorage.getItem("activeUser"));
+    const car = document.getElementById("review-car").value.trim();
+    const text = document.getElementById("review-text").value.trim();
+
+    if (!car || !text) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    if (selectedRating === 0) {
+        alert("Please select a rating.");
+        return;
+    }
+
+    const name = user.name;
+    const initials = getInitials(name);
+    const color = randomColor();
+
+    const cardHTML = buildReviewCard(name, car, text, selectedRating, initials, color);
+
+    // Add to desktop grid
+    document.querySelector(".testimonials-grid").insertAdjacentHTML("beforeend", cardHTML);
+
+    // Add to mobile carousel
+    const slide = document.createElement("div");
+    slide.className = "carousel-slide";
+    slide.innerHTML = cardHTML;
+    document.querySelector(".carousel-slides").appendChild(slide);
+
+    // Save to localStorage
+    const reviews = JSON.parse(localStorage.getItem("userReviews") || "[]");
+    reviews.push({ name, car, text, rating: selectedRating, initials, color });
+    localStorage.setItem("userReviews", JSON.stringify(reviews));
+
+    // Reset and close
+    reviewForm.reset();
+    selectedRating = 0;
+    stars.forEach(function(s) { s.classList.remove("active"); });
+    reviewModalOverlay.classList.remove("active");
+    document.body.classList.remove("modal-open");
+});
+
+
+
+
+// ===== REVIEW PAGINATION =====
+const REVIEWS_PER_PAGE = 3;
+let visibleCount = 6;
+
+function renderGrid() {
+    const grid = document.querySelector(".testimonials-grid");
+    const cards = grid.querySelectorAll(".testimonial-card");
+    
+    cards.forEach(function(card, index) {
+        if (index < visibleCount) {
+            card.classList.remove("hidden-card");
+        } else {
+            card.classList.add("hidden-card");
+        }
+    });
+
+    const loadMoreBtn = document.querySelector(".load-more-btn");
+    if (loadMoreBtn) {
+        loadMoreBtn.style.display = cards.length > visibleCount ? "block" : "none";
+    }
+}
+
+// ===== ADD LOAD MORE BUTTON =====
+const loadMoreBtn = document.createElement("button");
+loadMoreBtn.className = "load-more-btn";
+loadMoreBtn.textContent = "Load More";
+document.querySelector(".review-action").insertAdjacentElement("beforebegin", loadMoreBtn);
+
+loadMoreBtn.addEventListener("click", function() {
+    visibleCount += REVIEWS_PER_PAGE;
+    renderGrid();
+});
+
+// ===== BUILD CARD HTML =====
+function buildReviewCard(name, car, text, rating, initials, color) {
+    const starsHTML = "★".repeat(rating) + "☆".repeat(5 - rating);
+    return `
+        <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">${text}</p>
+            <div class="testimonial-stars">${starsHTML}</div>
+            <div class="testimonial-footer">
+                <div class="testimonial-avatar" style="background:${color};">${initials}</div>
+                <div>
+                    <span class="testimonial-name">${name}</span>
+                    <span class="testimonial-role">Owner, ${car}</span>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// ===== RANDOM COLOR =====
+function randomColor() {
+    const colors = ["#ff4d4d", "#2d6cdf", "#1f8a4c", "#9b4dca", "#c2862e", "#0d7377"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// ===== GET INITIALS =====
+function getInitials(name) {
+    return name.split(" ").map(function(w) { return w[0]; }).join("").toUpperCase().slice(0, 2);
+}
+
+// ===== LOAD SAVED REVIEWS =====
+function loadSavedReviews() {
+    const reviews = JSON.parse(localStorage.getItem("userReviews") || "[]");
+    reviews.forEach(function(r) {
+        const cardHTML = buildReviewCard(r.name, r.car, r.text, r.rating, r.initials, r.color);
+        document.querySelector(".testimonials-grid").insertAdjacentHTML("beforeend", cardHTML);
+        const slide = document.createElement("div");
+        slide.className = "carousel-slide";
+        slide.innerHTML = cardHTML;
+        document.querySelector(".carousel-slides").appendChild(slide);
+    });
+    renderGrid();
+}
+
+// ===== SUBMIT REVIEW =====
+reviewForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const user = JSON.parse(localStorage.getItem("activeUser"));
+    const car = document.getElementById("review-car").value.trim();
+    const text = document.getElementById("review-text").value.trim();
+
+    if (!car || !text) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    if (selectedRating === 0) {
+        alert("Please select a rating.");
+        return;
+    }
+
+    const name = user.name;
+    const initials = getInitials(name);
+    const color = randomColor();
+    const cardHTML = buildReviewCard(name, car, text, selectedRating, initials, color);
+
+    // Add to desktop grid
+    document.querySelector(".testimonials-grid").insertAdjacentHTML("beforeend", cardHTML);
+
+    // Add to mobile carousel
+    const slide = document.createElement("div");
+    slide.className = "carousel-slide";
+    slide.innerHTML = cardHTML;
+    document.querySelector(".carousel-slides").appendChild(slide);
+
+    // Save to localStorage
+    const reviews = JSON.parse(localStorage.getItem("userReviews") || "[]");
+    reviews.push({ name, car, text, rating: selectedRating, initials, color });
+    localStorage.setItem("userReviews", JSON.stringify(reviews));
+
+    // Reset and close
+    reviewForm.reset();
+    selectedRating = 0;
+    stars.forEach(function(s) { s.classList.remove("active"); });
+    reviewModalOverlay.classList.remove("active");
+    document.body.classList.remove("modal-open");
+
+    renderGrid();
+});
+
+loadSavedReviews();

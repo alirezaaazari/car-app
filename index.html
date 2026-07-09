@@ -353,6 +353,30 @@
                 <p class="carousel-hint"> ← Swipe to see more → </p>
             </div>
         </div>
+
+
+        <div class="review-action">
+            <button class="add-review-btn">+ Add Review</button>
+        </div>
+
+        <div class="review-modal-overlay">
+            <div class="review-modal">
+                <button class="review-modal-close">&times;</button>
+                <h2>Leave a Review</h2>
+                <form id="review-form">
+                    <div class="star-selector">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="text" id="review-car" placeholder="Your car model (e.g. AMG GT)">
+                    <textarea id="review-text" placeholder="Share your experience..." rows="4"></textarea>
+                    <button type="submit">Submit Review</button>
+                </form>
+            </div>
+        </div>
     </section>
 
 
